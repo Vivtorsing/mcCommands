@@ -1,5 +1,39 @@
 [
   {
+    "id": "dispenser_that_can_place_blocks",
+    "name": "Dispenser That Can Place Blocks",
+    "description": "Where you can make dispenser place any blocks in front of it!",
+    "versions": {"26.4+": true, "26.3-": false},
+    "blocks": [
+      {
+        "type": "repeat",
+        "row": 1,
+        "command": "execute as @a at @s if entity @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] positioned as @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] if block ~ ~-1 ~ minecraft:dispenser run particle minecraft:explosion ~ ~ ~ .1 .25 .1 1 1 normal"
+      },
+      {
+        "type": "chain",
+        "row": 1,
+        "command": "execute as @a at @s if entity @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] positioned as @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] if block ~ ~-1 ~ minecraft:dispenser run playsound minecraft:entity.generic.explode ambient @a ~ ~ ~"
+      },
+      {
+        "type": "chain",
+        "row": 1,
+        "command": "execute as @a at @s if entity @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] positioned as @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] if block ~ ~-1 ~ minecraft:dispenser run data merge entity @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10,limit=1] {Invisible:1,Invulnerable:1}"
+      },
+      {
+        "type": "chain",
+        "row": 1,
+        "command": "execute as @a at @s if entity @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] positioned as @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10] if block ~ ~-1 ~ minecraft:dispenser run tag @e[tag=!dispenseBlock,type=minecraft:glow_item_frame,nbt={Item:{count:1,id:\"minecraft:diamond_block\"}},distance=..10,limit=1] add dispenseBlock"
+      },
+      {
+        "type": "chain",
+        "row": 1,
+        "command": "execute as @e[tag=dispenseBlock] at @s if block ~ ~-1 ~ minecraft:dispenser run item modify block ~ ~-1 ~ container.* [{\"type\":\"minecraft:set_components\",\"components\":{\"minecraft:dispense_behavior\":\"minecraft:shulker_box\"}}]"
+      }
+    ],
+    "video": "https://www.youtube.com/embed/kj8caAE-LrM"
+  },
+  {
     "id": "tp_without_delay",
     "name": "TP Without Delay",
     "description": "Tp Entities To Moving Players Without Delay",
