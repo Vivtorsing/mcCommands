@@ -1,5 +1,114 @@
 [
   {
+    "id": "leash_players",
+    "name": "Leash Players",
+    "description": "Where you can leash other players...",
+    "versions": {"26.3+": true},
+    "blocks": [
+      {
+        "type": "impulse",
+        "row": 1,
+        "command": "give @p minecraft:lead[minecraft:custom_data={PlayerLead:1}]"
+      },
+      {
+        "type": "impulse",
+        "row": 2,
+        "command": "team add leadCollision"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "team modify leadCollision collisionRule never"
+      },
+      {
+        "type": "repeat",
+        "row": 3,
+        "command": "execute as @a at @s if items entity @s weapon.mainhand lead[minecraft:custom_data={PlayerLead:1}] positioned as @p[gamemode=!spectator,distance=..10,limit=1,sort=nearest,nbt=!{SelectedItem:{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}}}] unless entity @e[type=minecraft:interaction,tag=leadPlayerInteraction] run summon minecraft:interaction ~ ~ ~ {Tags:[\"leadPlayerInteraction\"],height:2f,response:1b}"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s on target if data entity @s SelectedItem{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}} positioned as @e[tag=leadPlayerInteraction] run summon minecraft:iron_golem ~ ~ ~ {Tags:[leadPlayerVillager],Silent:1,DeathLootTable:\"minecraft:empty\"}"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s on target if data entity @s SelectedItem{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}} if entity @e[tag=leadPlayerVillager,distance=..10,sort=nearest,limit=1] unless data entity @e[tag=leadPlayerVillager,distance=..10,sort=nearest,limit=1] leash.UUID run data modify entity @e[tag=leadPlayerVillager,distance=..10,sort=nearest,limit=1] leash.UUID set from entity @s UUID"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s on target if data entity @s SelectedItem{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}} positioned as @e[tag=leadPlayerInteraction] run summon minecraft:mannequin ~ ~ ~ {Tags:[leadPlayerMannequin]}"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s on target if data entity @s SelectedItem{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}} if entity @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] unless data entity @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] profile.id run data modify entity @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] profile.id set from entity @p[gamemode=!spectator,distance=..10,limit=1,sort=nearest,nbt=!{SelectedItem:{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}}}] UUID"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s on target if data entity @s SelectedItem{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}} if entity @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] run gamemode spectator @p[gamemode=!spectator,distance=..10,limit=1,sort=nearest,nbt=!{SelectedItem:{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}}}]"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s on target if data entity @s SelectedItem{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}} if entity @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] run spectate @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] @p[distance=..10,limit=1,sort=nearest,nbt=!{SelectedItem:{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}}}]"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s on target if data entity @s SelectedItem{id:\"minecraft:lead\",components:{\"minecraft:custom_data\":{PlayerLead:1}}} positioned as @e[tag=leadPlayerInteraction] run kill @e[tag=leadPlayerInteraction,limit=1,sort=nearest]"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerVillager] at @s if entity @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] run tp @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1] ~ ~ ~ ~ ~"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerVillager] at @s run attribute @s minecraft:scale base set .7"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerVillager] at @s run effect give @s minecraft:invisibility infinite 1 true"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerVillager,team=!leadCollision] at @s run team join leadCollision @s"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerMannequin,team=!leadCollision] at @s run team join leadCollision @s"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerVillager] at @s unless data entity @s leash run gamemode survival @p[gamemode=spectator,limit=1,sort=nearest,]"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerVillager] at @s unless data entity @s leash run kill @e[tag=leadPlayerMannequin,distance=..10,sort=nearest,limit=1]"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerVillager] at @s unless data entity @s leash run kill @s"
+      },
+      {
+        "type": "chain",
+        "row": 3,
+        "command": "execute as @e[tag=leadPlayerInteraction] at @s unless entity @p[distance=..1] run kill @s"
+      }
+    ],
+    "video": "https://www.youtube.com/embed/G_NDWF9pO6I"
+  },
+  {
     "id": "dispenser_that_can_place_blocks",
     "name": "Dispenser That Can Place Blocks",
     "description": "Where you can make dispenser place any blocks in front of it!",
