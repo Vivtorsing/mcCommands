@@ -1,5 +1,29 @@
 [
   {
+    "id": "prevent_enderman_grief",
+    "name": "Prevent Enderman Grief",
+    "description": "To stop enderman griefing your world",
+    "versions": {"26.3+": true, "26.2-": false},
+    "blocks": [
+      {
+        "type": "repeat",
+        "row": 1,
+        "command": "execute as @e[type=enderman,nbt=!{carriedBlockState:\"minecraft:structure_void\"}] at @s run fill ~2 ~2 ~2 ~-2 ~-2 ~-2 air replace minecraft:structure_void"
+      },
+      {
+        "type": "chain",
+        "row": 1,
+        "command": "execute as @e[type=enderman,nbt=!{carriedBlockState:\"minecraft:structure_void\"}] at @s run data merge entity @s {carriedBlockState:\"minecraft:structure_void\"}"
+      },
+      {
+        "type": "chain",
+        "row": 1,
+        "command": "execute as @e[type=enderman,nbt={carriedBlockState:\"minecraft:structure_void\"}] at @s if entity @p[distance=64..] run kill @s"
+      }
+    ],
+    "video": "https://www.youtube.com/embed/6HrBFjhJ_y0"
+  },
+  {
     "id": "leash_players",
     "name": "Leash Players",
     "description": "Where you can leash other players...",
