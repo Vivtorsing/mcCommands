@@ -1,5 +1,84 @@
 [
   {
+    "id": "blocks_destroy_after_placing",
+    "name": "Blocks Destory After Placing",
+    "description": "Where the block you place will get destroyed after a couple of seconds!",
+    "versions": {"26.4.1+": true},
+    "blocks": [
+      {
+        "type": "impulse",
+        "row": 1,
+        "command": "give @p minecraft:yellow_wool[minecraft:max_stack_size=99,minecraft:custom_data={\"breakWool\":1}]"
+      },
+      {
+        "type": "chain",
+        "row": 1,
+        "command": "scoreboard objectives add timer dummy"
+      },
+      {
+        "type": "repeat",
+        "row": 2,
+        "command": "execute as @a at @s anchored eyes if items entity @s weapon.mainhand yellow_wool[minecraft:max_stack_size=99,minecraft:custom_data={\"breakWool\":1}] run summon minecraft:armor_stand ^ ^ ^ {Tags:[\"raycast\",\"raycastUnset\"],NoGravity:1,Marker:1,Invisible:1,Silent:1}"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @a at @s anchored eyes if entity @e[tag=raycastUnset,distance=..2,sort=nearest,limit=1] run data modify entity @e[tag=raycastUnset,distance=..2,sort=nearest,limit=1] Rotation set from entity @s Rotation"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @a at @s anchored eyes if entity @e[tag=raycastUnset,distance=..2,sort=nearest,limit=1] run tag @e[tag=raycastUnset,distance=..2,sort=nearest,limit=1] remove raycastUnset"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=raycast] at @s run scoreboard players add @s timer 1"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=raycast] at @s run tp @s ^ ^ ^.1"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=raycast] at @s if score @s timer matches 64.. run kill @s"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=raycast] at @s if block ~ ~ ~ yellow_wool unless entity @e[tag=blockTimer,distance=..0.1] run summon minecraft:armor_stand ~ ~ ~ {Tags:[\"blockTimer\"],NoGravity:1,Marker:1,Invisible:1,Silent:1}"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=blockTimer] at @s run scoreboard players add @s timer 1"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=blockTimer] at @s if score @s timer matches 100.. run fill ~ ~ ~ ~ ~ ~ air replace yellow_wool destroy"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=blockTimer] at @s if score @s timer matches 100.. run kill @e[type=item,nbt={Item:{id:\"minecraft:yellow_wool\"}},limit=1,sort=nearest]"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @e[tag=blockTimer] at @s unless block ~ ~ ~ yellow_wool run kill @s"
+      },
+      {
+        "type": "chain",
+        "row": 2,
+        "command": "execute as @a[nbt={SelectedItem:{id:\"minecraft:yellow_wool\",components:{\"minecraft:custom_data\":{breakWool:1}}}},nbt=!{SelectedItem:{count:99}}] at @s run give @s yellow_wool[minecraft:max_stack_size=99,minecraft:custom_data={\"breakWool\":1}] 2"
+      }
+    ],
+    "video": "https://www.youtube.com/embed/aKeo8DNy4Fg"
+  },
+  {
     "id": "prevent_enderman_grief",
     "name": "Prevent Enderman Grief",
     "description": "To stop enderman griefing your world",
