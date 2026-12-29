@@ -60,7 +60,7 @@
         "command": "attribute @p minecraft:air_drag_modifier base reset"
       },
       {
-        "type": "impulse",
+        "type": "repeat",
         "row": 2,
         "command": "attribute @p minecraft:scale base set 0"
       },
